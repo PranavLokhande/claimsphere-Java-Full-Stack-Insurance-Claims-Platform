@@ -1,0 +1,34 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/claimsphere;MODE=PostgreSQL
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  jwt-secret: ${JWT_SECRET:claimsphere-local-demo-secret-change-before-deploy-2025}
+  demo-seed: ${DEMO_SEED:true}
+  cors-origin: ${CORS_ORIGIN:http://localhost:4200}
+  upload-directory: ${UPLOAD_DIRECTORY:./uploads}
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/claimsphere}
+    username: ${DB_USER:claimsphere}
+    password: ${DB_PASSWORD:claimsphere}
